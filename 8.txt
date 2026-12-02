@@ -1,0 +1,32 @@
+Program-8-Prime Number-Checker
+ Python File:prime.py
+def is_prime(n):
+    if n <= 1:
+        return False
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+n = int(input("Enter a number: "))
+if is_prime(n):
+    print(f"{n} is a prime number")
+else:
+    print(f"{n} is not a prime number")
+
+
+
+Dockerfile:
+FROM python:3.10-slim
+WORKDIR /prime
+COPY prime.py .
+CMD ["python", "prime.py"]
+
+Output:
+
+rit@rit:~/chart$ docker run -it prime-check 
+Enter a number: 3
+3 is a prime number
+rit@rit:~/chart$ docker run -it prime-check 
+Enter a number: 2
+2 is a prime number
+rit@rit:~/chart$ 
