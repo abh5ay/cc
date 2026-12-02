@@ -1,0 +1,37 @@
+Program-10: Simple Ubuntu Container with a Custom Script 
+Step 1: Create a working folder
+rit@rit:~$ cd shell
+rit@rit:~/shell$ 
+Step 2: Create a small shell script:nano hello.sh                           
+#!/bin/bash
+echo "----------------------------------------- "
+echo " Welcome to Docker Offline Demo! "
+echo " This script is running inside a container." 
+echo "----------------------------------------------"
+
+Step 3: Create a Dockerfile
+
+FROM ubuntu:latest
+
+WORKDIR /app
+
+COPY hello.sh .
+# Give execute permission
+RUN chmod +x hello.sh
+# Run the script
+CMD ["./hello.sh"]
+
+Create Docker Image:
+
+rit@rit:~/shell$ docker build -t shell-demo .
+
+Run Docker Container:
+
+ 	rit@rit:~/shell$ docker run -it shell-demo 
+	
+    Output:
+	-----------------------------------------	
+ 	Welcome to Docker Offline Demo! 
+ 	This script is running inside a container.
+	----------------------------------------------
+	rit@rit:~/shell$ 
